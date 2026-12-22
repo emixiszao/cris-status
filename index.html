@@ -100,7 +100,7 @@
     <div class="linha">
       <button id="portrait" aria-pressed="false" title="Mostrar o quadro sozinho quando a vida mudar">Portrait</button>
       <button id="seguir" aria-pressed="false" title="Acompanhar a câmera do mestre" hidden>Seguir</button>
-      <button id="cris" hidden>Abrir CRIS</button>
+      <button id="criaturas" hidden>Criaturas</button>
       <button id="calc" hidden>Calculadora</button>
       <button id="chatgpt" hidden>ChatGPT</button>
       <button id="docs" hidden>Docs</button>
@@ -140,12 +140,12 @@ import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
 
 const KEY = "com.cris.status/data";
 const MODAL_ID = "com.cris.status/card";
-const ESCUDO_ID = "com.cris.status/escudo";
+const CRIATURAS_ID = "com.cris.status/criaturas";
 const SEGUIR_KEY = "com.cris.status/seguir";
 const PORTRAIT_KEY = "com.cris.status/portrait";
 let seguindo = false;
 let portraitOn = false;
-const ESCUDO_LARGURA = 580;
+const CRIATURAS_LARGURA = 580;   // mesma largura que a aba do CRIS tinha
 
 // Calculadora: aparece logo abaixo do painel de edição do mestre (altura do painel = 620).
 const CALC_ID = "com.cris.status/calculadora";
@@ -302,7 +302,7 @@ function render() {
   atualizarDesfazer();
   if (!isGM && dlg.tipo) fecharDialogo();
   else if (dlg.tipo) { renderListaDialogo(); atualizarPrevia(); }
-  document.getElementById("cris").hidden = !isGM;
+  document.getElementById("criaturas").hidden = !isGM;
   document.getElementById("calc").hidden = !isGM;
   document.getElementById("chatgpt").hidden = !isGM;
   document.getElementById("docs").hidden = !isGM;
@@ -351,16 +351,16 @@ function render() {
   }));
 }
 
-// ---------- escudo do mestre: painel lateral, altura total (somente mestre) ----------
-async function abrirEscudo() {
+// ---------- criaturas: painel lateral, altura total (somente mestre) ----------
+async function abrirCriaturas() {
   if (!isGM) return;
   try {
     const [W, H] = await Promise.all([OBR.viewport.getWidth(), OBR.viewport.getHeight()]);
-    await OBR.popover.close(ESCUDO_ID).catch(() => {});
+    await OBR.popover.close(CRIATURAS_ID).catch(() => {});
     await OBR.popover.open({
-      id: ESCUDO_ID,
-      url: new URL("escudo.html", location.href).href,
-      width: Math.min(ESCUDO_LARGURA, W - 16),
+      id: CRIATURAS_ID,
+      url: new URL("criaturas.html", location.href).href,
+      width: Math.min(CRIATURAS_LARGURA, W - 16),
       height: H - 16,
       anchorReference: "POSITION",
       anchorPosition: { left: W - 8, top: 8 },
@@ -369,10 +369,10 @@ async function abrirEscudo() {
       disableClickAway: true
     });
   } catch (e) {
-    OBR.notification.show("Não foi possível abrir o CRIS.", "ERROR");
+    OBR.notification.show("Não foi possível abrir as criaturas.", "ERROR");
   }
 }
-document.getElementById("cris").addEventListener("click", abrirEscudo);
+document.getElementById("criaturas").addEventListener("click", abrirCriaturas);
 document.getElementById("seguir").addEventListener("click", () =>
   OBR.player.setMetadata({ [SEGUIR_KEY]: !seguindo }));
 document.getElementById("portrait").addEventListener("click", () =>
