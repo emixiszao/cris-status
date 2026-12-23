@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cris Status</title>
 <style>
-  :root { --bg:#14121a; --panel:#1d1a26; --line:#322c42; --text:#ece8f2; --muted:#9a93ad; --accent:#7a5cd6;
+  :root { --bg:#170f10; --panel:#221719; --line:#432a2d; --text:#f3ecec; --muted:#b09a9c; --accent:#c23a3a;
           --pv:#d23a45; --san:#a66cf2; --pe:#e0ac48; }
   * { box-sizing:border-box; }
   body { margin:0; padding:12px; background:var(--bg); color:var(--text); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; font-size:13px; }
   button, input { font:inherit; }
-  button { border:0; border-radius:7px; padding:7px 10px; background:#2e2840; color:var(--text); font-weight:600; cursor:pointer; }
+  button { border:0; border-radius:7px; padding:7px 10px; background:#3a2427; color:var(--text); font-weight:600; cursor:pointer; }
   button:hover { filter:brightness(1.25); }
   button:focus-visible, input:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
   button.principal { background:var(--accent); }
@@ -21,8 +21,8 @@
   .lista { display:grid; gap:10px; }
   .item { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:10px; }
   .topo { display:flex; align-items:center; gap:10px; }
-  .mini { width:46px; height:46px; flex:none; border-radius:8px; overflow:hidden; background:#2b2538; display:flex; align-items:center;
-          justify-content:center; font-weight:700; color:#6d6288; font-size:20px; }
+  .mini { width:46px; height:46px; flex:none; border-radius:8px; overflow:hidden; background:#33242a; display:flex; align-items:center;
+          justify-content:center; font-weight:700; color:#8a6a6e; font-size:20px; }
   .mini img { width:100%; height:100%; object-fit:cover; }
   .info { flex:1; min-width:0; }
   .info b { display:block; font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -31,13 +31,13 @@
   .editor { margin-top:10px; padding-top:10px; border-top:1px solid var(--line); display:grid; gap:12px; }
   .campo { display:grid; gap:4px; }
   .campo label { font-size:11px; color:var(--muted); }
-  input[type=text], input[type=number] { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#12101a; color:var(--text); }
+  input[type=text], input[type=number] { width:100%; padding:6px 8px; border:1px solid var(--line); border-radius:6px; background:#140d0e; color:var(--text); }
   .valores { display:flex; align-items:center; gap:6px; }
   .valores input { width:64px; text-align:center; }
   .valores span { color:var(--muted); }
   .valores strong { margin-right:auto; }
   .passos { display:grid; grid-template-columns:repeat(6,1fr); gap:4px; margin-top:5px; }
-  .passos button { padding:6px 0; background:#2a2439; }
+  .passos button { padding:6px 0; background:#3a2a2c; }
   .passos button.menos { background:#3b2430; }
   .passos button.mais { background:#223347; }
   .linha { display:flex; gap:6px; flex-wrap:wrap; }
@@ -61,7 +61,7 @@
   #desfazer { grid-column:1 / -1; padding:8px; font-size:12px; font-weight:600; }
   button.cura { background:#2a8a4a; }
   button.dano { background:#a82a35; }
-  .dialogo { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(10,8,16,.94); }
+  .dialogo { position:fixed; inset:0; z-index:10; display:flex; align-items:center; justify-content:center; padding:12px; background:rgba(16,8,9,.94); }
   .dialogo[hidden] { display:none; }
   .dlg-caixa { width:100%; max-height:100%; overflow:auto; display:grid; gap:10px; }
   .dlg-caixa h2 { margin:0; font-size:20px; }
@@ -75,7 +75,7 @@
   .dlg-item.sel::after { content:"✓"; font-weight:800; color:#fff; }
   .dlg-lista { display:grid; gap:6px; max-height:260px; overflow:auto; }
   .dlg-item { display:flex; align-items:center; gap:10px; text-align:left; background:var(--panel); border:1px solid var(--line); }
-  .dlg-item.sel { border-color:#fff; background:#2a2342; }
+  .dlg-item.sel { border-color:#fff; background:#44252a; }
   .dlg-item .mini { width:34px; height:34px; font-size:16px; }
   .dlg-item b { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .dlg-item span { font-variant-numeric:tabular-nums; color:var(--muted); font-size:12px; }
@@ -88,10 +88,24 @@
   .dlg-botoes button:disabled { opacity:.4; cursor:default; }
   .dialogo.dano #dlg-ok { background:#a82a35; }
   .dialogo.cura #dlg-ok { background:#2a8a4a; }
+  [hidden] { display:none !important; }
+  #trava { display:grid; gap:10px; padding:18px 6px; text-align:center; }
+  #trava p { margin:0; font-size:14px; font-weight:600; line-height:1.4; }
+  #trava input { padding:10px; border:1px solid var(--line); border-radius:8px; background:#140d0e; color:#fff; text-align:center; font-size:18px; letter-spacing:.3em; }
+  #trava button { padding:10px; }
+  #trava-erro { min-height:16px; color:#ff6670; font-size:12px; }
   .c-pv { color:var(--pv); } .c-san { color:var(--san); } .c-pe { color:var(--pe); }
 </style>
 </head>
 <body>
+  <div id="trava" hidden>
+    <p>Acesso restrito ao mestre. Insira a senha:</p>
+    <input id="senha" type="password" autocomplete="off" inputmode="numeric" aria-label="Senha">
+    <button class="principal" id="entrar">Entrar</button>
+    <div id="trava-erro" role="alert"></div>
+  </div>
+
+  <div id="conteudo">
   <header>
     <div>
       <h1>Quadros dos personagens</h1>
@@ -102,8 +116,6 @@
       <button id="seguir" aria-pressed="false" title="Acompanhar a câmera do mestre" hidden>Seguir</button>
       <button id="criaturas" hidden>Criaturas</button>
       <button id="calc" hidden>Calculadora</button>
-      <button id="chatgpt" hidden>ChatGPT</button>
-      <button id="docs" hidden>Docs</button>
       <button class="principal" id="novo" hidden>Novo personagem</button>
     </div>
   </header>
@@ -113,6 +125,7 @@
     <button id="desfazer" hidden></button>
   </div>
   <div class="lista" id="lista"></div>
+  </div>
 
 <div class="dialogo" id="dialogo" hidden role="dialog" aria-modal="true" aria-labelledby="dlg-titulo">
     <div class="dlg-caixa">
@@ -151,8 +164,10 @@ const CRIATURAS_LARGURA = 580;   // mesma largura que a aba do CRIS tinha
 const CALC_ID = "com.cris.status/calculadora";
 const CALC_ESQUERDA = 10;   // distância da borda esquerda da tela (px)
 const CALC_TOPO = 636;      // logo abaixo do painel de edição (px)
-const CALC_LARGURA = 420;
-const CALC_ALTURA_MIN = 280;
+const CALC_LARGURA = 320;
+const CALC_ALTURA = 460;      // altura ideal do teclado (já com a barra de cima)
+const CALC_ALTURA_MIN = 320;  // se não couber abaixo do painel, vai para o lado dele
+const PAINEL_LARGURA = 420;   // largura do painel de edição do mestre
 const STATS = [
   { k: "pv",  nome: "Vida",     curto: "PV",  cls: "c-pv" },
   { k: "san", nome: "Sanidade", curto: "SAN", cls: "c-san" },
@@ -160,15 +175,23 @@ const STATS = [
 ];
 const PASSOS = [-10, -5, -1, 1, 5, 10];
 
+// Senha do mostruário de fichas. O mestre entra direto; jogador só vê as fichas com a senha.
+const SENHA = "066";
+const MESTRE_PRECISA_SENHA = false;   // true = até o mestre digita a senha
+const ACESSO_KEY = "com.cris.status/acesso";
+let acesso = false;
+try { acesso = sessionStorage.getItem(ACESSO_KEY) === "1"; } catch (e) { /* sem storage: pede a cada abertura */ }
+
 let personagens = [];
 let isGM = false;
 const abertos = new Set();
 let removendo = null;
 
 // Mestre: painel grande. Jogador: painel pequeno (a lista rola).
+const liberado = () => (isGM && !MESTRE_PRECISA_SENHA) || acesso;
 function ajustarJanela() {
-  OBR.action.setWidth(isGM ? 420 : 280);
-  OBR.action.setHeight(isGM ? 620 : 280);
+  OBR.action.setWidth(isGM && liberado() ? 420 : 280);
+  OBR.action.setHeight(isGM && liberado() ? 620 : (liberado() ? 280 : 230));
 }
 
 const el = (tag, props = {}, ...filhos) => {
@@ -294,8 +317,27 @@ function editor(p) {
   return e;
 }
 
+function tentarSenha() {
+  const campo = document.getElementById("senha");
+  if (campo.value.trim() === SENHA) {
+    acesso = true;
+    try { sessionStorage.setItem(ACESSO_KEY, "1"); } catch (e) { /* ignora */ }
+    campo.value = "";
+    document.getElementById("trava-erro").textContent = "";
+    ajustarJanela();
+    render();
+  } else {
+    document.getElementById("trava-erro").textContent = "Senha incorreta.";
+    campo.select();
+  }
+}
+
 function render() {
   document.body.classList.toggle("jogador", !isGM);
+  const ok = liberado();
+  document.getElementById("trava").hidden = ok;
+  document.getElementById("conteudo").hidden = !ok;
+  if (!ok) { if (dlg.tipo) fecharDialogo(); return; }
   document.getElementById("papel").textContent = isGM ? "Você é o mestre: pode editar." : "Somente visualização.";
   document.getElementById("novo").hidden = !isGM;
   document.getElementById("acoes-vida").hidden = !isGM;
@@ -304,8 +346,6 @@ function render() {
   else if (dlg.tipo) { renderListaDialogo(); atualizarPrevia(); }
   document.getElementById("criaturas").hidden = !isGM;
   document.getElementById("calc").hidden = !isGM;
-  document.getElementById("chatgpt").hidden = !isGM;
-  document.getElementById("docs").hidden = !isGM;
   const sb = document.getElementById("seguir");
   sb.hidden = isGM;
   sb.textContent = seguindo ? "Seguindo" : "Seguir";
@@ -378,19 +418,21 @@ document.getElementById("seguir").addEventListener("click", () =>
 document.getElementById("portrait").addEventListener("click", () =>
   OBR.player.setMetadata({ [PORTRAIT_KEY]: !portraitOn }));
 
-// ---------- calculadora: popover logo abaixo do painel de edição (somente mestre) ----------
+// ---------- calculadora: janela compacta logo abaixo do painel (ou ao lado, se faltar espaço) (somente mestre) ----------
 async function abrirCalculadora() {
   if (!isGM) return;
   try {
     const H = await OBR.viewport.getHeight();
+    const espacoAbaixo = H - CALC_TOPO - 8;
+    const abaixo = espacoAbaixo >= CALC_ALTURA_MIN;
     await OBR.popover.close(CALC_ID).catch(() => {});
     await OBR.popover.open({
       id: CALC_ID,
       url: new URL("calculadora.html", location.href).href,
       width: CALC_LARGURA,
-      height: Math.max(CALC_ALTURA_MIN, H - CALC_TOPO - 8),
+      height: abaixo ? Math.min(CALC_ALTURA, espacoAbaixo) : Math.min(CALC_ALTURA, H - 16),
       anchorReference: "POSITION",
-      anchorPosition: { left: CALC_ESQUERDA, top: CALC_TOPO },
+      anchorPosition: abaixo ? { left: CALC_ESQUERDA, top: CALC_TOPO } : { left: CALC_ESQUERDA + PAINEL_LARGURA + 10, top: 8 },
       transformOrigin: { horizontal: "LEFT", vertical: "TOP" },
       marginThreshold: 8,
       disableClickAway: true
@@ -401,30 +443,6 @@ async function abrirCalculadora() {
 }
 document.getElementById("calc").addEventListener("click", abrirCalculadora);
 
-// ---------- ChatGPT e Docs: janelinha centralizada (somente mestre) ----------
-// Esses sites não permitem ser exibidos dentro de outro site, então abrem numa janela pequena do navegador.
-const JANELAS = {
-  chatgpt: { url: "https://chatgpt.com", nome: "cris-chatgpt" },
-  docs:    { url: "https://docs.google.com/document/u/0/", nome: "cris-docs" }
-};
-const JANELA_LARGURA = 0.6;   // fração da largura da janela do Owlbear
-const JANELA_ALTURA  = 0.8;   // fração da altura da janela do Owlbear
-
-function abrirJanela(chave) {
-  if (!isGM) return;
-  const { url, nome } = JANELAS[chave];
-  const baseW = window.outerWidth || screen.availWidth;
-  const baseH = window.outerHeight || screen.availHeight;
-  const baseX = window.screenX || 0;
-  const baseY = window.screenY || 0;
-  const w = Math.round(baseW * JANELA_LARGURA);
-  const h = Math.round(baseH * JANELA_ALTURA);
-  const left = Math.round(baseX + (baseW - w) / 2);
-  const top = Math.round(baseY + (baseH - h) / 2);
-  window.open(url, nome, `popup=yes,noopener,width=${w},height=${h},left=${left},top=${top}`);
-}
-document.getElementById("chatgpt").addEventListener("click", () => abrirJanela("chatgpt"));
-document.getElementById("docs").addEventListener("click", () => abrirJanela("docs"));
 
 // ---------- Curar / Dano (somente mestre) ----------
 const dlg = { tipo: null, multi: false, sel: new Set() };
@@ -576,6 +594,9 @@ $("dlg-valor").addEventListener("keydown", e => { if (e.key === "Enter") confirm
 $("dlg-ok").addEventListener("click", confirmarDialogo);
 $("dlg-cancelar").addEventListener("click", fecharDialogo);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && dlg.tipo) fecharDialogo(); });
+
+document.getElementById("entrar").addEventListener("click", tentarSenha);
+document.getElementById("senha").addEventListener("keydown", e => { if (e.key === "Enter") tentarSenha(); });
 
 document.getElementById("novo").addEventListener("click", () => {
   const p = novoPersonagem();
