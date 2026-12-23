@@ -6,11 +6,11 @@
 <title>Calculadora</title>
 <style>
   * { box-sizing:border-box; }
-  html, body { margin:0; height:100%; background:#14121a; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
+  html, body { margin:0; height:100%; background:#170f10; font-family:system-ui,-apple-system,"Segoe UI",sans-serif; }
   body { display:flex; flex-direction:column; }
-  header { flex:none; display:flex; align-items:center; gap:6px; padding:6px 8px; background:#1d1a26; border-bottom:1px solid #322c42; }
-  header b { flex:1; font-size:13px; color:#ece8f2; }
-  button, a.btn { border:0; border-radius:6px; padding:5px 10px; background:#2e2840; color:#ece8f2; font-size:12px; font-weight:600;
+  header { flex:none; display:flex; align-items:center; gap:6px; padding:6px 8px; background:#221719; border-bottom:1px solid #432a2d; }
+  header b { flex:1; font-size:13px; color:#f3ecec; }
+  button, a.btn { border:0; border-radius:6px; padding:5px 10px; background:#3a2427; color:#f3ecec; font-size:12px; font-weight:600;
                   text-decoration:none; cursor:pointer; }
   button:hover, a.btn:hover { filter:brightness(1.25); }
   button.fechar { background:#7d2630; }
@@ -28,7 +28,7 @@
 <script type="module">
 import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3";
 
-const URL_CALC = "https://www.marcca.com.br/calculadora_simples.html";
+const URL_CALC = "https://emixiszao.github.io/calculadorarpg/";
 const POPOVER_ID = "com.cris.status/calculadora";
 
 document.getElementById("site").src = URL_CALC;
